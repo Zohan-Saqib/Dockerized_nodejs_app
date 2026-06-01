@@ -1,0 +1,12 @@
+{
+  "name": "aws-docker-k8s-node-project",
+  "version": "1.0.0",
+  "description": "Node.js app deployed on AWS EC2 using Docker, ECR, Minikube and Kubernetes",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

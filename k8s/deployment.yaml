@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodejs-k8s-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nodejs-k8s-app
+  template:
+    metadata:
+      labels:
+        app: nodejs-k8s-app
+    spec:
+      imagePullSecrets:
+        - name: ecr-secret
+      containers:
+        - name: nodejs-k8s-app
+          image: YOUR_ECR_IMAGE_URI
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "128Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "300m"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 20
